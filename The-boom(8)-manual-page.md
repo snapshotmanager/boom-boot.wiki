@@ -251,7 +251,8 @@ Create a default configuration in /boot. Set up /boot/boom if configuration file
 Both the **entry list** and **profile list** commands use a common reporting system to display the results of the query. The selection of fields, and the order in which they are displayed, may be controlled to produce custom report formats. 
 
 Displaying the available boot entry fields 
-# **boom list -o help** 
+<pre>
+# <b>boom list -o help</b>
 Boot loader entries Fields 
 -------------------------- 
   bootid        - Boot identifier [sha] 
@@ -284,9 +285,11 @@ Boot parameters Fields
   rootlv        - Root logical volume [str] 
   subvolpath    - BTRFS subvolume path [str] 
   subvolid      - BTRFS subvolume ID [num] 
+</pre>
 
 Displaying the available OS profile fields 
-# **boom profile list -o help** 
+<pre>
+# <b>boom profile list -o help</b>
 OS profiles Fields 
 ------------------ 
   osid          - OS identifier [sha] 
@@ -301,9 +304,11 @@ OS profiles Fields
   btrfsopts     - BTRFS options [str] 
   options       - Kernel options [str] 
   profilepath   - On-disk profile path [str] 
+</pre>
 
 Selecting custom fields for the **entry list** and **profile list** commands 
-# **boom list -o bootid,osname** 
+<pre>
+# <b>boom list -o bootid,osname</b>
 BootID  Name 
 0d3e547 Fedora 
 bc18de2 Fedora 
@@ -311,9 +316,11 @@ bc18de2 Fedora
 1838f58 Fedora 
 81520ca Fedora 
 327e24a Fedora 
+</pre>
 
 Adding additional fields to the default set 
-# **boom list -o +options** 
+<pre>
+# <b>boom list -o +options</b>
 BootID  Version                  Name                     RootDevice              Options 
 0d3e547 4.13.5-200.fc26.x86\_64   Fedora                   /dev/mapper/vg\_hex-root BOOT\_IMAGE=/vmlinuz-4.11.12-100.fc24.x86\_64 root=/dev/mapper/vg\_hex-root ro rd.lvm.lv=vg\_hex/root rhgb quiet rd.auto=1 
 bc18de2 4.13.5-200.fc26.x86\_64   Fedora                   /dev/vg\_hex/root-snap10 BOOT\_IMAGE=/vmlinuz-4.13.5-200.fc26.x86\_64 root=/dev/vg\_hex/root-snap10 ro rd.lvm.lv=vg\_hex/root-snap10 
@@ -321,9 +328,11 @@ bc18de2 4.13.5-200.fc26.x86\_64   Fedora                   /dev/vg\_hex/root-sna
 1838f58 4.13.5-200.fc26.x86\_64   Fedora                   /dev/mapper/vg\_hex-root BOOT\_IMAGE=/vmlinuz-4.11.12-100.fc24.x86\_64 root=/dev/mapper/vg\_hex-root ro rd.lvm.lv=vg\_hex/root rhgb quiet 
 81520ca 4.13.13-200.fc26.x86\_64  Fedora                   /dev/mapper/vg\_hex-root BOOT\_IMAGE=/vmlinuz-4.13.5-200.fc26.x86\_64 root=/dev/mapper/vg\_hex-root ro rd.lvm.lv=vg\_hex/root rhgb quiet LANG=en\_GB.UTF-8 
 327e24a 4.13.5-200.fc26.x86\_64   Fedora                   /dev/vg\_hex/root        BOOT\_IMAGE=%{linux} root=/dev/vg\_hex/root ro rd.lvm.lv=vg\_hex/root 
+</pre>
 
 Sort operating system profiles by ascending OS name and descending OS version 
-# **boom profile list -O+osname,-osversion** 
+<pre>
+# <b>boom profile list -O+osname,-osversion</b>
 OsID    Name                            OsVersion 
 d4439b7 Fedora                          26 (Workstation Edition) 
 9736c34 Fedora                          25 (Server Edition) 
@@ -336,13 +345,14 @@ c0b921e Red Hat Enterprise Linux Server 7 (Server)
 b730331 Red Hat Enterprise Linux Server 5 (Server) 
 efd6d41 Red Hat Enterprise Linux Server 4 (Server) 
 21e37c8 Ubuntu                          16.04 LTS (Xenial Xerus) 
-
+</pre>
 
 
 ## EXAMPLES
 
 List the available operating system profiles 
-# **boom profile list** 
+<pre>
+# <b>boom profile list</b>
 OsID    Name                            OsVersion 
 efd6d41 Red Hat Enterprise Linux Server 4 (Server) 
 b730331 Red Hat Enterprise Linux Server 5 (Server) 
@@ -350,9 +360,11 @@ b730331 Red Hat Enterprise Linux Server 5 (Server)
 c0b921e Red Hat Enterprise Linux Server 7 (Server) 
 3fc389b Red Hat Enterprise Linux Server 7.2 (Maipo) 
 b99ea5f Red Hat Enterprise Linux Server 8 (Server) 
+</pre>
 
 List the available boot entries 
-# **boom list** 
+<pre>
+# <b>boom list</b>
 BootID  Version                  Name                     RootDevice 
 0d3e547 4.13.5-200.fc26.x86\_64   Fedora                   /dev/mapper/vg00-lvol0 
 bc18de2 4.13.5-200.fc26.x86\_64   Fedora                   /dev/vg00/lvol0-snap10 
@@ -361,9 +373,11 @@ f52ba10 4.11.12-100.fc24.x86\_64  Fedora                   /dev/vg00/lvol0-snap
 1838f58 4.13.5-200.fc26.x86\_64   Fedora                   /dev/mapper/vg00-lvol0 
 81520ca 4.13.13-200.fc26.x86\_64  Fedora                   /dev/mapper/vg00-lvol0 
 327e24a 4.13.5-200.fc26.x86\_64   Fedora                   /dev/vg00/lvol0 
+</pre>
 
 Create an OS profile for the running system (using Fedora 26 as an example) 
-# **boom profile create --from-host --uname-pattern fc26** 
+<pre>
+# <b>boom profile create --from-host --uname-pattern fc26</b>
 Created profile with os\_id d4439b7: 
   OS ID: "d4439b7d2f928c39f1160c0b0291407e5990b9e0", 
   Name: "Fedora", Short name: "fedora", 
@@ -373,15 +387,19 @@ Created profile with os\_id d4439b7:
   Root options (LVM2): "rd.lvm.lv=%{lvm\_root\_lv}", 
   Root options (BTRFS): "rootflags=%{btrfs\_subvolume}", 
   Options: "root=%{root\_device} ro %{root\_opts}" 
+</pre>
 
 Create a new boot entry for a specific OS profile and version 
-# **boom profile list --short-name rhel** 
+<pre>
+# <b>boom profile list --short-name rhel<b>
 OsID    Name                            OsVersion 
 3fc389b Red Hat Enterprise Linux Server 7.2 (Maipo) 
 98c3edb Red Hat Enterprise Linux Server 6 (Server) 
 c0b921e Red Hat Enterprise Linux Server 7 (Server) 
+</pre>
 
-# **boom create --profile 3fc389b --title "RHEL7 snapshot" --version 3.10-272.el7 --root-lv vg00/lvol0-snap** 
+<pre>
+# <b>boom create --profile 3fc389b --title "RHEL7 snapshot" --version 3.10-272.el7 --root-lv vg00/lvol0-snap</b>
 Created entry with boot\_id a5aef11: 
 title RHEL7 snapshot 
 machine-id 611f38fd887d41dea7eb3403b2730a76 
@@ -389,9 +407,11 @@ version 3.10-272.el7
 linux /boot/vmlinuz-3.10-272.el7 
 initrd /boot/initramfs-3.10-272.el7.img 
 options root=/dev/vg00/lvol0-snap ro rd.lvm.lv=vg00/lvol0-snap rhgb quiet 
+</pre>
 
 Create a new boot entry for the running system, changing only the root logical volume 
-# **boom create --title Snap1 --root-lv vg00/lvol0-snap1** 
+<pre>
+# <b>boom create --title Snap1 --root-lv vg00/lvol0-snap1</b>
 Created entry with boot\_id e077490: 
   title Snap1 
   machine-id 611f38fd887d41dea7eb3403b2730a76 
@@ -399,24 +419,33 @@ Created entry with boot\_id e077490:
   linux /vmlinuz-4.13.13-200.fc26.x86\_64 
   initrd /initramfs-4.13.13-200.fc26.x86\_64.img 
   options BOOT\_IMAGE=/vmlinuz-4.13.13-200.fc26.x86\_64 root=/dev/vg00/lvol0-snap1 ro rd.lvm.lv=vg00/lvol0-snap1 
+</pre>
 
 Delete an entry by its boot identifier 
-# **boom delete --boot-id e077490** 
+<pre>
+# <b>boom delete --boot-id e077490</b>
 Deleted 1 entry 
+</pre>
 
 Delete all entries for the Fedora 24 OS profile 
-# boom delete --name Fedora --os-version-id 24 Deleted 4 entries 
-
+<pre>
+# <b>boom delete --name Fedora --os-version-id 24>/b>
+Deleted 4 entries
+</pre>
 
 
 ## AUTHORS
 
-.Bryn M. Reeves \<bmr@redhat.com> .
+Bryn M. Reeves \<bmr@redhat.com> .
 
 ## SEE ALSO
 
-.Boom project page: https://github.com/snapshotmanager/boom 
+Boom project page: https://github.com/snapshotmanager/boom 
+
 Boot to snapshot documentation: https://github.com/snapshotmanager/snapshot-boot-docs 
+
 BootLoader Specification: https://systemd.io/BOOT\_LOADER\_SPECIFICATION 
+
 LVM2 resource page: https://www.sourceware.org/lvm2/ 
+
 Device-mapper resource page: http://sources.redhat.com/dm/ 
