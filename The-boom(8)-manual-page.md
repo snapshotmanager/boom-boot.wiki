@@ -429,7 +429,7 @@ Deleted 1 entry
 
 Delete all entries for the Fedora 24 OS profile 
 <pre>
-# <b>boom delete --name Fedora --os-version-id 24>/b>
+# <b>boom delete --name Fedora --os-version-id 24</b>
 Deleted 4 entries
 </pre>
 
