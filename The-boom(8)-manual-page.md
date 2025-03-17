@@ -391,7 +391,7 @@ Created profile with os\_id d4439b7:
 
 Create a new boot entry for a specific OS profile and version 
 <pre>
-# <b>boom profile list --short-name rhel<b>
+# <b>boom profile list --short-name rhel</b>
 OsID    Name                            OsVersion 
 3fc389b Red Hat Enterprise Linux Server 7.2 (Maipo) 
 98c3edb Red Hat Enterprise Linux Server 6 (Server) 
