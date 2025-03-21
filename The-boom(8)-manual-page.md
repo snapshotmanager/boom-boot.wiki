@@ -1,3 +1,4 @@
+[Note: this page is currently a work-in-progress while we look for a better solution for converting man -> Markdown]
 # BOOM(8)
 ......
 
